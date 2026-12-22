@@ -17,8 +17,11 @@ const path = require('path');
 const { createApp } = require('../src/app');
 const catalog = require('../src/services/catalog');
 
-const BASE = (process.env.BASE_PATH || '/CareBridge').replace(/\/$/, '');
-const OUT = path.join(__dirname, '..', '_site', BASE.replace(/^\//, ''));
+// BASE_PATH='/' (or empty) builds for a site served from the domain root, such as
+// a project site's root in a Pages artifact. Any other value builds under that subpath.
+const BASE = (process.env.BASE_PATH ?? '/CareBridge').replace(/\/$/, '');
+const SITE = path.join(__dirname, '..', '_site');
+const OUT = path.join(SITE, BASE.replace(/^\//, ''));
 
 function routes() {
   const list = [
@@ -45,7 +48,7 @@ function outFile(route) {
 }
 
 async function main() {
-  fs.rmSync(path.dirname(OUT), { recursive: true, force: true });
+  fs.rmSync(SITE, { recursive: true, force: true });
   fs.mkdirSync(OUT, { recursive: true });
 
   // Static assets are copied as-is.
@@ -76,9 +79,12 @@ async function main() {
   const notFound = await fetch(`${origin}/does-not-exist`).catch(() => null);
   if (notFound) fs.writeFileSync(path.join(OUT, '404.html'), rebase(await notFound.text()));
 
-  // Root redirect so the bare domain path lands on the site.
-  fs.writeFileSync(path.join(path.dirname(OUT), 'index.html'),
-    `<!doctype html><meta charset="utf-8"><meta http-equiv="refresh" content="0; url=${BASE}/"><a href="${BASE}/">Continue</a>`);
+  // Root redirect so the bare domain path lands on the subpath site. Not needed at the root,
+  // and it would overwrite the real home page there.
+  if (BASE) {
+    fs.writeFileSync(path.join(SITE, 'index.html'),
+      `<!doctype html><meta charset="utf-8"><meta http-equiv="refresh" content="0; url=${BASE}/"><a href="${BASE}/">Continue</a>`);
+  }
 
   console.log(`Static site built: ${count} pages in ${OUT}`);
 }
