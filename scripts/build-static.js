@@ -17,11 +17,14 @@ const path = require('path');
 const { createApp } = require('../src/app');
 const catalog = require('../src/services/catalog');
 
-// BASE_PATH='/' (or empty) builds for a site served from the domain root, such as
-// a project site's root in a Pages artifact. Any other value builds under that subpath.
+// BASE_PATH is the URL prefix used in links (e.g. /CareBridge-pipeline).
+// OUT_SUBDIR is the folder inside _site the files are written to. It defaults to
+// the BASE_PATH, but an empty value writes to _site itself, which is what a
+// GitHub Pages artifact needs.
 const BASE = (process.env.BASE_PATH ?? '/CareBridge').replace(/\/$/, '');
+const OUT_SUBDIR = process.env.OUT_SUBDIR ?? BASE.replace(/^\//, '');
 const SITE = path.join(__dirname, '..', '_site');
-const OUT = path.join(SITE, BASE.replace(/^\//, ''));
+const OUT = path.join(SITE, OUT_SUBDIR);
 
 function routes() {
   const list = [
@@ -79,9 +82,9 @@ async function main() {
   const notFound = await fetch(`${origin}/does-not-exist`).catch(() => null);
   if (notFound) fs.writeFileSync(path.join(OUT, '404.html'), rebase(await notFound.text()));
 
-  // Root redirect so the bare domain path lands on the subpath site. Not needed at the root,
-  // and it would overwrite the real home page there.
-  if (BASE) {
+  // Root redirect so the bare domain path lands on the subpath site. Only needed when the
+  // files are in a subfolder; otherwise it would overwrite the real home page.
+  if (OUT_SUBDIR) {
     fs.writeFileSync(path.join(SITE, 'index.html'),
       `<!doctype html><meta charset="utf-8"><meta http-equiv="refresh" content="0; url=${BASE}/"><a href="${BASE}/">Continue</a>`);
   }

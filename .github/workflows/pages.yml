@@ -39,7 +39,8 @@ jobs:
       - run: npm ci
       - name: Build static site
         env:
-          BASE_PATH: /
+          BASE_PATH: /${{ github.event.repository.name }}
+          OUT_SUBDIR: ""
         run: npm run build:static
       - uses: actions/upload-pages-artifact@v3
         with:
