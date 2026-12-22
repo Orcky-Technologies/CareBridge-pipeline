@@ -1,0 +1,20 @@
+<%- include('partials/head', { title }) %>
+<%- include('partials/header') %>
+
+<section class="page-head">
+  <div class="container">
+    <p class="eyebrow">Contact</p>
+    <h1>We're here to help</h1>
+    <p class="lead">For a clinical question, start a <a href="/request">consultation request</a> so the right specialist sees your records.</p>
+  </div>
+</section>
+
+<section class="section-tight">
+  <div class="container grid-3">
+    <div class="card"><h3>Email</h3><p class="muted small"><a href="mailto:<%= site.email %>"><%= site.email %></a><br>Replies within one working day.</p></div>
+    <div class="card"><h3>Hours</h3><p class="muted small">Monday–Friday, 09:00–18:00 (UTC+1)<br>Emergency situations: call your local emergency number.</p></div>
+    <div class="card"><h3>Office</h3><p class="muted small">Dummy address<br>100 Example Street, Suite 4<br>London, UK</p></div>
+  </div>
+</section>
+
+<%- include('partials/footer') %>

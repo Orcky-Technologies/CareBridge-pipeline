@@ -1,0 +1,32 @@
+<%- include('partials/head', { title }) %>
+<%- include('partials/header') %>
+
+<section class="page-head">
+  <div class="container">
+    <p class="eyebrow">Treatments</p>
+    <h1>What we can coordinate for you</h1>
+    <p class="lead">Each treatment shows the lowest indicative price across our partner hospitals, plus the typical length of stay.</p>
+  </div>
+</section>
+
+<section class="section-tight">
+  <div class="container grid-2">
+    <% procedures.forEach(p => { %>
+      <a class="card card-link proc-row" href="/procedures/<%= p.slug %>">
+        <div>
+          <p class="tag"><%= p.specialtyName %></p>
+          <h3><%= p.name %></h3>
+          <p class="muted small"><%= p.summary %></p>
+          <p class="small muted"><%= p.hospitalCount %> partner <%= p.hospitalCount === 1 ? 'hospital' : 'hospitals' %> · <%= p.stayDays %> days abroad</p>
+        </div>
+        <div class="proc-price">
+          <span class="small muted">from</span>
+          <strong>$<%= p.fromPriceUSD.toLocaleString('en-US') %></strong>
+          <span class="small muted strike">US ~$<%= p.usMedianUSD.toLocaleString('en-US') %></span>
+        </div>
+      </a>
+    <% }) %>
+  </div>
+</section>
+
+<%- include('partials/footer') %>

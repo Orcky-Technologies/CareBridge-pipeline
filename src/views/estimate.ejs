@@ -1,0 +1,82 @@
+<%- include('partials/head', { title }) %>
+<%- include('partials/header') %>
+
+<section class="page-head">
+  <div class="container">
+    <p class="eyebrow">Free tool</p>
+    <h1>Cost estimator</h1>
+    <p class="lead">See the indicative total for treatment, flights and accommodation, compared with a typical US price.</p>
+  </div>
+</section>
+
+<section class="section-tight">
+  <div class="container detail-grid">
+    <form class="card form-stack" method="get" action="/estimate" aria-labelledby="est-form">
+      <h2 id="est-form">Your plan</h2>
+      <label>
+        <span>Treatment</span>
+        <select name="procedure">
+          <% procedures.forEach(p => { %>
+            <option value="<%= p.slug %>" <%= form.procedure === p.slug ? 'selected' : '' %>><%= p.name %></option>
+          <% }) %>
+        </select>
+      </label>
+      <label>
+        <span>Destination</span>
+        <select name="country">
+          <% countries.forEach(c => { %>
+            <option value="<%= c.code %>" <%= form.country === c.code ? 'selected' : '' %>><%= c.name %> · <%= c.city %></option>
+          <% }) %>
+        </select>
+      </label>
+      <label>
+        <span>Extra nights <span class="muted small">(optional)</span></span>
+        <input type="number" name="nights" min="0" max="30" value="<%= form.nights %>">
+      </label>
+      <label class="check">
+        <input type="checkbox" name="companion" value="1" <%= form.companion ? 'checked' : '' %>>
+        <span>Travelling with a companion</span>
+      </label>
+      <button class="btn btn-primary" type="submit">Calculate</button>
+    </form>
+
+    <% if (result) { %>
+      <div class="card estimate">
+        <p class="small muted"><%= result.procedure.name %> · <%= result.country.city %>, <%= result.country.name %></p>
+        <table class="breakdown">
+          <tbody>
+            <% result.lines.forEach(l => { %>
+              <tr>
+                <td>
+                  <%= l.label %>
+                  <% if (l.note) { %><span class="tag tag-muted"><%= l.note %></span><% } %>
+                </td>
+                <td class="num">$<%= l.amount.toLocaleString('en-US') %></td>
+              </tr>
+            <% }) %>
+            <tr class="total">
+              <td>Estimated total</td>
+              <td class="num">$<%= result.total.toLocaleString('en-US') %></td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div class="savings">
+          <div>
+            <span class="small muted">Typical US price</span>
+            <strong class="strike">$<%= result.homeReferenceUSD.toLocaleString('en-US') %></strong>
+          </div>
+          <div>
+            <span class="small muted">Estimated saving</span>
+            <strong class="accent">$<%= result.savingsUSD.toLocaleString('en-US') %> (<%= result.savingsPct %>%)</strong>
+          </div>
+        </div>
+
+        <p class="small muted">Indicative only. Based on dummy partner prices and average travel costs. Your coordinator will provide an itemised written quote.</p>
+        <a class="btn btn-primary btn-block" href="/request?procedure=<%= result.procedure.slug %>&country=<%= result.country.code %>">Turn this into a real quote</a>
+      </div>
+    <% } %>
+  </div>
+</section>
+
+<%- include('partials/footer') %>

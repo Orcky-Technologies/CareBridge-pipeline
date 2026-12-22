@@ -1,0 +1,43 @@
+<%- include('partials/head', { title }) %>
+<%- include('partials/header') %>
+
+<section class="page-head">
+  <div class="container">
+    <p class="eyebrow">Directory</p>
+    <h1>Find a doctor</h1>
+    <p class="lead">Board-certified specialists practising at our partner hospitals. Book a paid teleconsultation before you travel.</p>
+  </div>
+</section>
+
+<section class="section-tight">
+  <div class="container">
+    <form class="toolbar" method="get" action="/doctors" role="search">
+      <input type="search" name="q" value="<%= filters.q %>" placeholder="Search doctor, hospital or city" aria-label="Search doctors">
+      <select name="specialty" aria-label="Specialty">
+        <option value="">All specialties</option>
+        <% specialties.forEach(s => { %>
+          <option value="<%= s.slug %>" <%= filters.specialty === s.slug ? 'selected' : '' %>><%= s.name %></option>
+        <% }) %>
+      </select>
+      <button class="btn btn-primary" type="submit">Apply</button>
+      <a class="btn btn-ghost" href="/doctors">Reset</a>
+    </form>
+
+    <p class="muted small results-count"><%= doctors.length %> <%= doctors.length === 1 ? 'doctor' : 'doctors' %></p>
+
+    <% if (doctors.length === 0) { %>
+      <div class="empty">
+        <h2>No doctors match your search</h2>
+        <p class="muted">Try another specialty, or <a href="/request">tell us what you need</a>.</p>
+      </div>
+    <% } else { %>
+      <div class="grid-3">
+        <% doctors.forEach(d => { %>
+          <%- include('partials/doctor-card', { d }) %>
+        <% }) %>
+      </div>
+    <% } %>
+  </div>
+</section>
+
+<%- include('partials/footer') %>

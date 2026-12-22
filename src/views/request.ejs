@@ -1,0 +1,117 @@
+<%- include('partials/head', { title }) %>
+<%- include('partials/header') %>
+
+<section class="page-head">
+  <div class="container">
+    <p class="eyebrow">Free, no obligation</p>
+    <h1>Request a consultation</h1>
+    <p class="lead">Tell us about your treatment. A coordinator replies within one working day with options and an indicative quote.</p>
+  </div>
+</section>
+
+<section class="section-tight">
+  <div class="container narrow">
+    <% if (Object.keys(errors).length) { %>
+      <div class="alert" role="alert">
+        <strong>Please fix the highlighted fields.</strong>
+      </div>
+    <% } %>
+
+    <form class="card form-stack" method="post" action="/request" novalidate>
+      <fieldset>
+        <legend>About you</legend>
+        <div class="form-row">
+          <label class="<%= errors.name ? 'has-error' : '' %>">
+            <span>Full name</span>
+            <input name="name" autocomplete="name" required value="<%= values.name || '' %>" aria-invalid="<%= !!errors.name %>">
+            <% if (errors.name) { %><small class="error"><%= errors.name %></small><% } %>
+          </label>
+          <label class="<%= errors.email ? 'has-error' : '' %>">
+            <span>Email</span>
+            <input type="email" name="email" autocomplete="email" required value="<%= values.email || '' %>" aria-invalid="<%= !!errors.email %>">
+            <% if (errors.email) { %><small class="error"><%= errors.email %></small><% } %>
+          </label>
+        </div>
+        <div class="form-row">
+          <label class="<%= errors.phone ? 'has-error' : '' %>">
+            <span>Phone <span class="muted small">(optional)</span></span>
+            <input type="tel" name="phone" autocomplete="tel" placeholder="+1 555 010 0100" value="<%= values.phone || '' %>">
+            <% if (errors.phone) { %><small class="error"><%= errors.phone %></small><% } %>
+          </label>
+          <label class="<%= errors.residence ? 'has-error' : '' %>">
+            <span>Country you live in</span>
+            <input name="residence" autocomplete="country-name" required value="<%= values.residence || '' %>">
+            <% if (errors.residence) { %><small class="error"><%= errors.residence %></small><% } %>
+          </label>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Your treatment</legend>
+        <div class="form-row">
+          <label class="<%= errors.procedure ? 'has-error' : '' %>">
+            <span>Treatment</span>
+            <select name="procedure" required>
+              <option value="">Choose a treatment</option>
+              <% procedures.forEach(p => { %>
+                <option value="<%= p.slug %>" <%= values.procedure === p.slug ? 'selected' : '' %>><%= p.name %></option>
+              <% }) %>
+            </select>
+            <% if (errors.procedure) { %><small class="error"><%= errors.procedure %></small><% } %>
+          </label>
+          <label class="<%= errors.countryCode ? 'has-error' : '' %>">
+            <span>Destination country</span>
+            <select name="countryCode" required>
+              <option value="">Choose a country</option>
+              <% countries.forEach(c => { %>
+                <option value="<%= c.code %>" <%= values.countryCode === c.code ? 'selected' : '' %>><%= c.name %></option>
+              <% }) %>
+            </select>
+            <% if (errors.countryCode) { %><small class="error"><%= errors.countryCode %></small><% } %>
+          </label>
+        </div>
+        <div class="form-row">
+          <label>
+            <span>Preferred hospital <span class="muted small">(optional)</span></span>
+            <select name="hospital">
+              <option value="">Recommend one for me</option>
+              <% hospitals.forEach(h => { %>
+                <option value="<%= h.slug %>" <%= values.hospital === h.slug ? 'selected' : '' %>><%= h.name %> · <%= h.city %></option>
+              <% }) %>
+            </select>
+          </label>
+          <label>
+            <span>When would you like to travel?</span>
+            <select name="timeline">
+              <option value="">Flexible</option>
+              <% ['Within 1 month', '1–3 months', '3–6 months', 'Just researching'].forEach(t => { %>
+                <option value="<%= t %>" <%= values.timeline === t ? 'selected' : '' %>><%= t %></option>
+              <% }) %>
+            </select>
+          </label>
+        </div>
+        <label class="<%= errors.message ? 'has-error' : '' %>">
+          <span>Describe your condition <span class="muted small">(optional, do not include ID numbers)</span></span>
+          <textarea name="message" rows="4" maxlength="1000"><%= values.message || '' %></textarea>
+          <% if (errors.message) { %><small class="error"><%= errors.message %></small><% } %>
+        </label>
+      </fieldset>
+
+      <!-- Honeypot: hidden from people, visible to bots. -->
+      <div class="hp" aria-hidden="true">
+        <label>Website <input name="website" tabindex="-1" autocomplete="off"></label>
+      </div>
+
+      <label class="check <%= errors.consent ? 'has-error' : '' %>">
+        <input type="checkbox" name="consent" <%= values.consent ? 'checked' : '' %>>
+        <span>I agree that CareBridge may contact me about this request and that I have read the <a href="/privacy">privacy policy</a>.</span>
+      </label>
+      <% if (errors.consent) { %><small class="error"><%= errors.consent %></small><% } %>
+
+      <button class="btn btn-primary btn-block" type="submit">Send request</button>
+      <p class="small muted">We never share your details with a hospital without your permission.</p>
+    </form>
+  </div>
+</section>
+
+<%- include('partials/footer') %>

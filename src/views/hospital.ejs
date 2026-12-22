@@ -1,0 +1,79 @@
+<%- include('partials/head', { title }) %>
+<%- include('partials/header') %>
+
+<section class="page-head">
+  <div class="container">
+    <nav class="crumbs small muted" aria-label="Breadcrumb"><a href="/hospitals">Hospitals</a> / <%= hospital.name %></nav>
+    <div class="profile-head">
+      <span class="monogram lg" aria-hidden="true"><%= hospital.image %></span>
+      <div>
+        <h1><%= hospital.name %></h1>
+        <p class="lead"><%= hospital.city %>, <%= hospital.country.name %> · <%= hospital.beds %> beds</p>
+        <div class="tags">
+          <% hospital.accreditations.forEach(a => { %><span class="tag"><%= a %></span><% }) %>
+          <span class="rating">★ <%= hospital.rating.toFixed(1) %> <span class="muted small">(<%= hospital.reviewCount %> reviews)</span></span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section-tight">
+  <div class="container detail-grid">
+    <div>
+      <div class="card">
+        <h2>About</h2>
+        <p class="muted"><%= hospital.description %></p>
+        <dl class="facts">
+          <div><dt>International patients / year</dt><dd><%= hospital.intlPatientsPerYear.toLocaleString('en-US') %></dd></div>
+          <div><dt>Languages</dt><dd><%= hospital.languages.join(', ') %></dd></div>
+          <div><dt>Airport transfer</dt><dd>~<%= hospital.airportTransferMinutes %> minutes</dd></div>
+          <div><dt>Price level</dt><dd><%= hospital.priceTier < 1 ? 'Budget' : hospital.priceTier > 1.05 ? 'Premium' : 'Mid-range' %></dd></div>
+        </dl>
+      </div>
+
+      <div class="card">
+        <h2>Treatments and indicative prices</h2>
+        <p class="muted small">Prices are indicative in USD and exclude flights and accommodation. A written quote follows review of your records.</p>
+        <ul class="list-rows">
+          <% hospital.procedureList.forEach(p => { %>
+            <li>
+              <a href="/procedures/<%= p.slug %>"><%= p.name %></a>
+              <span class="row-right">
+                <span class="muted small"><%= p.stayDays %> days stay</span>
+                <strong>from $<%= p.priceUSD.toLocaleString('en-US') %></strong>
+              </span>
+            </li>
+          <% }) %>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h2>Specialties</h2>
+        <div class="tags"><% hospital.specialtyNames.forEach(s => { %><span class="tag tag-muted"><%= s %></span><% }) %></div>
+      </div>
+    </div>
+
+    <aside class="sticky">
+      <div class="card card-accent">
+        <h3>Start with this hospital</h3>
+        <p class="muted small">We'll confirm availability, prepare your medical file, and send a written quote within one working day.</p>
+        <a class="btn btn-primary btn-block" href="/request?hospital=<%= hospital.slug %>">Request consultation</a>
+        <a class="btn btn-ghost btn-block" href="/estimate?country=<%= hospital.countryCode %>">Estimate my costs</a>
+      </div>
+
+      <% if (hospital.doctors.length) { %>
+        <div class="card">
+          <h3>Doctors here</h3>
+          <ul class="list-rows">
+            <% hospital.doctors.forEach(d => { %>
+              <li><a href="/doctors/<%= d.slug %>"><%= d.name %></a><span class="muted small"><%= d.specialtyName %></span></li>
+            <% }) %>
+          </ul>
+        </div>
+      <% } %>
+    </aside>
+  </div>
+</section>
+
+<%- include('partials/footer') %>

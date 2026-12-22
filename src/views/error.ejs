@@ -1,0 +1,16 @@
+<%- include('partials/head', { title }) %>
+<%- include('partials/header') %>
+
+<section class="section">
+  <div class="container narrow center">
+    <p class="eyebrow"><%= status %></p>
+    <h1><%= title %></h1>
+    <p class="lead"><%= message %></p>
+    <div class="actions">
+      <a class="btn btn-primary" href="/">Go to home</a>
+      <a class="btn btn-ghost" href="/hospitals">Browse hospitals</a>
+    </div>
+  </div>
+</section>
+
+<%- include('partials/footer') %>

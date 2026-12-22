@@ -1,0 +1,25 @@
+{
+  "name": "carebridge",
+  "version": "1.0.0",
+  "description": "CareBridge — medical travel coordination platform (demo with dummy data)",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "test": "node --test",
+    "build:static": "node scripts/build-static.js"
+  },
+  "license": "UNLICENSED",
+  "type": "commonjs",
+  "dependencies": {
+    "compression": "^1.8.2",
+    "ejs": "^7.0.2",
+    "express": "^5.3.0",
+    "express-rate-limit": "^8.7.6",
+    "helmet": "^9.0.0"
+  },
+  "private": true,
+  "engines": {
+    "node": ">=20"
+  }
+}

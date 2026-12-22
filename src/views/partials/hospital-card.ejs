@@ -1,0 +1,12 @@
+<a class="card card-link hospital-card" href="/hospitals/<%= h.slug %>">
+  <div class="card-top">
+    <span class="monogram" aria-hidden="true"><%= h.image %></span>
+    <span class="rating" aria-label="Rated <%= h.rating %> out of 5">★ <%= h.rating.toFixed(1) %> <span class="muted small">(<%= h.reviewCount %>)</span></span>
+  </div>
+  <h3><%= h.name %></h3>
+  <p class="muted small"><%= h.city %>, <%= h.country.name %> · <%= h.beds %> beds</p>
+  <div class="tags">
+    <% h.accreditations.forEach(a => { %><span class="tag"><%= a %></span><% }) %>
+  </div>
+  <p class="small muted"><%= h.specialtyNames.slice(0, 3).join(' · ') %></p>
+</a>

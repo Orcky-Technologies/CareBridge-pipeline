@@ -1,0 +1,22 @@
+<%- include('partials/head', { title }) %>
+<%- include('partials/header') %>
+
+<section class="page-head">
+  <div class="container">
+    <p class="eyebrow">Help</p>
+    <h1>Frequently asked questions</h1>
+  </div>
+</section>
+
+<section class="section-tight">
+  <div class="container narrow">
+    <% faqs.forEach(f => { %>
+      <details class="faq">
+        <summary><%= f.q %></summary>
+        <p class="muted"><%= f.a %></p>
+      </details>
+    <% }) %>
+  </div>
+</section>
+
+<%- include('partials/footer') %>

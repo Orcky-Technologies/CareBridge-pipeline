@@ -1,0 +1,251 @@
+/* CareBridge — glass layer. Loaded after app.css, so it only adds and overrides surfaces. */
+
+:root {
+  --glass-fill: rgba(255, 255, 255, 0.52);
+  --glass-fill-strong: rgba(255, 255, 255, 0.72);
+  --glass-edge: rgba(255, 255, 255, 0.75);
+  --glass-line: rgba(15, 23, 32, 0.08);
+  --glass-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.8) inset,
+    0 0 0 1px rgba(255, 255, 255, 0.25) inset,
+    0 10px 30px -12px rgba(15, 23, 32, 0.18),
+    0 2px 6px -2px rgba(15, 23, 32, 0.06);
+  --glass-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --glass-blur: blur(16px) saturate(170%);
+}
+
+/* Soft colour field behind the page so the glass has something to refract.
+   Fixed and GPU-composited, so scrolling stays smooth. */
+body {
+  background-color: #f4f7f8;
+  background-image:
+    radial-gradient(circle at 12% 8%, rgba(11, 92, 87, 0.14), transparent 42%),
+    radial-gradient(circle at 88% 14%, rgba(94, 178, 220, 0.16), transparent 40%),
+    radial-gradient(circle at 70% 90%, rgba(196, 160, 255, 0.12), transparent 45%);
+  background-attachment: fixed;
+  position: relative;
+  isolation: isolate;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: -20%;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(40% 40% at 30% 30%, rgba(11, 92, 87, 0.10), transparent 70%),
+    radial-gradient(35% 35% at 75% 60%, rgba(56, 189, 248, 0.10), transparent 70%);
+  transform: translateZ(0);
+  will-change: transform;
+  animation: glass-drift 28s ease-in-out infinite alternate;
+}
+
+@keyframes glass-drift {
+  from { transform: translate3d(0, 0, 0) scale(1); }
+  to   { transform: translate3d(2%, -1.5%, 0) scale(1.04); }
+}
+
+/* Header: frosted bar */
+.site-header {
+  background: rgba(255, 255, 255, 0.55);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.6);
+  box-shadow: 0 8px 24px -18px rgba(15, 23, 32, 0.25);
+}
+
+/* Cards and panels */
+.card,
+.hero-card,
+.empty,
+.table-wrap,
+.mobile-menu nav,
+.hero-search {
+  background: var(--glass-fill);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-edge);
+  box-shadow: var(--glass-shadow);
+}
+
+.card-accent {
+  background:
+    linear-gradient(160deg, rgba(230, 242, 241, 0.85), rgba(255, 255, 255, 0.45) 65%);
+  border-color: rgba(255, 255, 255, 0.85);
+}
+
+.card-link {
+  transition:
+    transform 260ms var(--glass-ease),
+    box-shadow 260ms var(--glass-ease),
+    background-color 260ms var(--glass-ease),
+    border-color 260ms var(--glass-ease);
+}
+.card-link:hover {
+  transform: translateY(-3px);
+  background: var(--glass-fill-strong);
+  border-color: #fff;
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.9) inset,
+    0 22px 40px -18px rgba(11, 92, 87, 0.28),
+    0 4px 10px -4px rgba(15, 23, 32, 0.08);
+}
+.card-link:active { transform: translateY(-1px) scale(0.995); }
+
+/* Stats strip becomes one glass slab */
+.stats {
+  background: rgba(255, 255, 255, 0.45);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  border-block: 1px solid rgba(255, 255, 255, 0.7);
+}
+.stats-grid > div { border-left-color: var(--glass-line); }
+
+/* Hero search pill */
+.hero-search {
+  border-radius: 999px;
+  padding: 6px;
+  transition: box-shadow 220ms var(--glass-ease), background-color 220ms var(--glass-ease);
+}
+.hero-search:focus-within {
+  background: var(--glass-fill-strong);
+  box-shadow: var(--glass-shadow), 0 0 0 4px rgba(11, 92, 87, 0.12);
+}
+.hero-search input { background: transparent; }
+
+/* Inputs: lightly frosted */
+input, select, textarea {
+  background: rgba(255, 255, 255, 0.6);
+  border-color: rgba(15, 23, 32, 0.10);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  transition: border-color 200ms var(--glass-ease), box-shadow 200ms var(--glass-ease), background-color 200ms var(--glass-ease);
+}
+input:focus, select:focus, textarea:focus {
+  background: rgba(255, 255, 255, 0.85);
+  border-color: rgba(11, 92, 87, 0.55);
+  box-shadow: 0 0 0 4px rgba(11, 92, 87, 0.12);
+}
+
+/* Buttons */
+.btn {
+  transition: background-color 200ms var(--glass-ease), border-color 200ms var(--glass-ease), color 200ms var(--glass-ease), transform 120ms var(--glass-ease), box-shadow 200ms var(--glass-ease);
+}
+.btn-primary {
+  background: linear-gradient(180deg, #137a73, #0b5c57);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.25) inset, 0 8px 18px -8px rgba(11, 92, 87, 0.55);
+}
+.btn-primary:hover {
+  background: linear-gradient(180deg, #158a82, #0b5c57);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.25) inset, 0 12px 24px -10px rgba(11, 92, 87, 0.6);
+}
+.btn-ghost {
+  background: rgba(255, 255, 255, 0.5);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  border-color: rgba(255, 255, 255, 0.85);
+  box-shadow: 0 1px 2px rgba(15, 23, 32, 0.05);
+}
+.btn-ghost:hover {
+  background: rgba(255, 255, 255, 0.8);
+  border-color: #fff;
+}
+.btn-light {
+  background: rgba(255, 255, 255, 0.92);
+}
+
+/* Tags and rating chips */
+.tag {
+  background: rgba(11, 92, 87, 0.08);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  border: 1px solid rgba(11, 92, 87, 0.10);
+}
+.tag-muted {
+  background: rgba(255, 255, 255, 0.55);
+  border: 1px solid rgba(255, 255, 255, 0.85);
+}
+
+/* Monograms: glossy glass tile */
+.monogram {
+  background: linear-gradient(145deg, rgba(40, 52, 66, 0.95), rgba(15, 23, 32, 0.95));
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.18) inset, 0 8px 16px -8px rgba(15, 23, 32, 0.45);
+}
+.avatar {
+  background: rgba(11, 92, 87, 0.10);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.8) inset;
+}
+
+/* Dark CTA band as smoked glass */
+.cta-band {
+  background:
+    radial-gradient(120% 140% at 0% 0%, rgba(20, 138, 130, 0.55), transparent 55%),
+    rgba(15, 23, 32, 0.78);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.12) inset, 0 30px 60px -30px rgba(15, 23, 32, 0.5);
+}
+
+/* Savings and compare tiles inside glass */
+.compare > div,
+.savings {
+  background: rgba(255, 255, 255, 0.55);
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.9) inset;
+}
+
+/* Mobile menu panel */
+.mobile-menu nav {
+  background: rgba(255, 255, 255, 0.82);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  backdrop-filter: blur(20px) saturate(180%);
+}
+.mobile-menu summary {
+  background: rgba(255, 255, 255, 0.6);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+}
+
+/* Admin table header */
+.data-table th { background: rgba(255, 255, 255, 0.6); }
+.table-wrap { overflow: hidden; }
+
+/* Footer: frosted band */
+.site-footer {
+  background: rgba(255, 255, 255, 0.4);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  border-top: 1px solid rgba(255, 255, 255, 0.7);
+}
+
+/* Fallbacks: browsers without backdrop-filter get solid, readable surfaces */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .site-header, .stats, .site-footer, .mobile-menu nav { background: #fff; }
+  .card, .hero-card, .empty, .table-wrap, .hero-search { background: #fff; }
+  .cta-band { background: #0f1720; }
+}
+
+/* Users who ask for less transparency get solid surfaces */
+@media (prefers-reduced-transparency: reduce) {
+  .site-header, .stats, .site-footer, .mobile-menu nav,
+  .card, .hero-card, .empty, .table-wrap, .hero-search, .cta-band {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    background: #fff;
+  }
+  .cta-band { background: #0f1720; }
+  body::before { animation: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body::before { animation: none; }
+  .card-link:hover { transform: none; }
+}
+
+/* Smaller screens: drop the heaviest blur to keep scrolling fast */
+@media (max-width: 760px) {
+  :root { --glass-blur: blur(10px) saturate(160%); }
+  body::before { display: none; }
+}

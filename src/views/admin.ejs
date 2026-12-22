@@ -1,0 +1,45 @@
+<%- include('partials/head', { title }) %>
+<%- include('partials/header') %>
+
+<section class="page-head">
+  <div class="container">
+    <p class="eyebrow">Admin</p>
+    <h1>Patient requests</h1>
+    <p class="lead"><%= counts.total %> total · <%= counts.new %> new</p>
+  </div>
+</section>
+
+<section class="section-tight">
+  <div class="container">
+    <% if (items.length === 0) { %>
+      <div class="empty"><h2>No requests yet</h2><p class="muted">Submitted requests will appear here.</p></div>
+    <% } else { %>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr><th>Ref</th><th>Received</th><th>Patient</th><th>Treatment</th><th>Destination</th><th>Timeline</th><th>Status</th></tr>
+          </thead>
+          <tbody>
+            <% items.forEach(i => { %>
+              <tr>
+                <td><code><%= i.ref %></code></td>
+                <td class="small muted"><%= new Date(i.createdAt).toLocaleString('en-GB') %></td>
+                <td>
+                  <strong><%= i.name %></strong><br>
+                  <a class="small" href="mailto:<%= i.email %>"><%= i.email %></a>
+                  <% if (i.phone) { %><br><span class="small muted"><%= i.phone %></span><% } %>
+                </td>
+                <td><%= i.procedure %></td>
+                <td><%= i.countryCode %><% if (i.hospital) { %><br><span class="small muted"><%= i.hospital %></span><% } %></td>
+                <td class="small"><%= i.timeline || '—' %></td>
+                <td><span class="tag"><%= i.status %></span></td>
+              </tr>
+            <% }) %>
+          </tbody>
+        </table>
+      </div>
+    <% } %>
+  </div>
+</section>
+
+<%- include('partials/footer') %>

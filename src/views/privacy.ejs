@@ -1,0 +1,19 @@
+<%- include('partials/head', { title }) %>
+<%- include('partials/header') %>
+
+<section class="section-tight">
+  <div class="container narrow prose">
+    <h1>Privacy policy</h1>
+    <p class="muted small">Demo policy for a prototype. Have counsel review it before launch, including GDPR, HIPAA and local health-data rules that apply to you.</p>
+    <h2>What we collect</h2>
+    <p>Contact details and the details of your enquiry, which you provide through the request form. We do not store IP addresses or browser fingerprints with your request.</p>
+    <h2>How we use it</h2>
+    <p>To match you with providers, prepare quotes and coordinate your care. We share information with a hospital only after you agree to a specific referral.</p>
+    <h2>Medical records</h2>
+    <p>Health information is encrypted in transit and at rest, access is limited to your coordinator and the treating team, and you can request deletion at any time.</p>
+    <h2>Your rights</h2>
+    <p>You can access, correct or delete your data by contacting <a href="mailto:<%= site.email %>"><%= site.email %></a>.</p>
+  </div>
+</section>
+
+<%- include('partials/footer') %>

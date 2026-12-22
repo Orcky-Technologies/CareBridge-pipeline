@@ -1,0 +1,13 @@
+<a class="card card-link" href="/doctors/<%= d.slug %>">
+  <div class="card-top">
+    <span class="avatar" aria-hidden="true"><%= d.name.replace('Dr. ', '').split(' ').map(w => w[0]).slice(0, 2).join('') %></span>
+    <span class="rating">★ <%= d.rating.toFixed(1) %></span>
+  </div>
+  <h3><%= d.name %></h3>
+  <p class="muted small"><%= d.title %></p>
+  <p class="small muted"><%= d.hospital.name %> · <%= d.hospital.city %>, <%= d.hospital.country.name %></p>
+  <div class="tags">
+    <span class="tag"><%= d.specialtyName %></span>
+    <span class="tag tag-muted"><%= d.experienceYears %> yrs</span>
+  </div>
+</a>

@@ -1,0 +1,48 @@
+<%- include('partials/head', { title }) %>
+<%- include('partials/header') %>
+
+<section class="page-head">
+  <div class="container">
+    <nav class="crumbs small muted" aria-label="Breadcrumb"><a href="/procedures">Treatments</a> / <%= procedure.name %></nav>
+    <p class="tag"><%= procedure.specialtyName %></p>
+    <h1><%= procedure.name %></h1>
+    <p class="lead"><%= procedure.summary %></p>
+  </div>
+</section>
+
+<section class="section-tight">
+  <div class="container detail-grid">
+    <div>
+      <div class="card">
+        <h2>Partner hospitals, lowest price first</h2>
+        <p class="muted small">Indicative treatment prices in USD. Travel and accommodation are excluded.</p>
+        <ul class="list-rows">
+          <% procedure.hospitals.forEach(h => { %>
+            <li>
+              <a href="/hospitals/<%= h.slug %>"><%= h.name %></a>
+              <span class="muted small"><%= h.city %>, <%= h.country.name %> · ★ <%= h.rating.toFixed(1) %></span>
+              <span class="row-right"><strong>from $<%= h.priceUSD.toLocaleString('en-US') %></strong></span>
+            </li>
+          <% }) %>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h2>Recovery</h2>
+        <p class="muted"><%= procedure.recovery %></p>
+        <p class="small muted">Typical stay abroad: <%= procedure.stayDays %> days, including follow-up appointments.</p>
+      </div>
+    </div>
+
+    <aside class="sticky">
+      <div class="card card-accent">
+        <h3>Get an exact quote</h3>
+        <p class="muted small">Send your records and we'll return an itemised quote for this treatment.</p>
+        <a class="btn btn-primary btn-block" href="/request?procedure=<%= procedure.slug %>">Request a quote</a>
+        <a class="btn btn-ghost btn-block" href="/estimate?procedure=<%= procedure.slug %>">Estimate total cost</a>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<%- include('partials/footer') %>

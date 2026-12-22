@@ -1,0 +1,127 @@
+<%- include('partials/head', { title }) %>
+<%- include('partials/header') %>
+
+<section class="hero">
+  <div class="container hero-grid">
+    <div>
+      <p class="eyebrow">Medical travel, done properly</p>
+      <h1>Accredited care abroad, coordinated from first message to follow-up.</h1>
+      <p class="lead">Compare verified hospitals and doctors across <%= stats.countries %> countries, see transparent prices, and let a dedicated coordinator handle travel, payments and aftercare.</p>
+      <form class="hero-search" action="/hospitals" method="get" role="search">
+        <label class="sr-only" for="q">Search hospitals, cities or specialties</label>
+        <input id="q" name="q" type="search" placeholder="Search a treatment, city or hospital">
+        <button class="btn btn-primary" type="submit">Search</button>
+      </form>
+      <p class="small muted">Popular: <a href="/procedures/knee-replacement">Knee replacement</a> · <a href="/procedures/dental-implants">Dental implants</a> · <a href="/procedures/bypass-surgery">Heart bypass</a></p>
+    </div>
+    <aside class="hero-card" aria-label="Estimate preview">
+      <p class="small muted">Typical knee replacement</p>
+      <div class="compare">
+        <div>
+          <span class="small muted">United States</span>
+          <strong class="strike">$40,000</strong>
+        </div>
+        <div>
+          <span class="small muted">India · Chennai</span>
+          <strong>$<%= heroPriceUSD.toLocaleString('en-US') %></strong>
+        </div>
+      </div>
+      <p class="small muted">Indicative treatment price. Flights and stay are estimated separately.</p>
+      <a class="btn btn-ghost btn-block" href="/estimate?procedure=knee-replacement&country=IN">See the full estimate →</a>
+    </aside>
+  </div>
+</section>
+
+<section class="stats">
+  <div class="container stats-grid">
+    <div><strong><%= stats.hospitals %></strong><span>Verified hospitals</span></div>
+    <div><strong><%= stats.doctors %></strong><span>Specialist doctors</span></div>
+    <div><strong><%= stats.countries %></strong><span>Destination countries</span></div>
+    <div><strong><%= stats.procedures %></strong><span>Treatments covered</span></div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <h2>Top-rated hospitals</h2>
+        <p class="muted">Every hospital holds an international accreditation.</p>
+      </div>
+      <a href="/hospitals" class="link-arrow">View all hospitals →</a>
+    </div>
+    <div class="grid-3">
+      <% featuredHospitals.forEach(h => { %>
+        <%- include('partials/hospital-card', { h }) %>
+      <% }) %>
+    </div>
+  </div>
+</section>
+
+<section class="section section-alt">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <h2>Treatments we coordinate</h2>
+        <p class="muted">Starting prices are the lowest indicative price across our partner hospitals.</p>
+      </div>
+      <a href="/procedures" class="link-arrow">All treatments →</a>
+    </div>
+    <div class="grid-4">
+      <% procedures.forEach(p => { %>
+        <a class="card card-link" href="/procedures/<%= p.slug %>">
+          <p class="tag"><%= p.specialtyName %></p>
+          <h3><%= p.name %></h3>
+          <p class="muted small"><%= p.summary %></p>
+          <p class="price">from <strong>$<%= p.fromPriceUSD.toLocaleString('en-US') %></strong></p>
+        </a>
+      <% }) %>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container how-grid">
+    <div>
+      <h2>How CareBridge works</h2>
+      <p class="muted">Three steps from enquiry to a confirmed, paid-for treatment plan.</p>
+    </div>
+    <ol class="steps">
+      <li><span class="step-num">1</span><div><h3>Share your case</h3><p class="muted small">Upload records or describe your condition. We match you with the right hospital and doctor.</p></div></li>
+      <li><span class="step-num">2</span><div><h3>Get a written quote</h3><p class="muted small">An itemised plan with treatment, travel and stay. No hidden fees, and escrow-protected payments.</p></div></li>
+      <li><span class="step-num">3</span><div><h3>Travel and recover</h3><p class="muted small">Airport pickup, translation, and remote follow-up with your surgeon for at least 90 days.</p></div></li>
+    </ol>
+  </div>
+</section>
+
+<section class="section section-alt">
+  <div class="container">
+    <h2>Patients who've been there</h2>
+    <div class="grid-3">
+      <% testimonials.forEach(t => { %>
+        <figure class="card quote">
+          <blockquote>“<%= t.quote %>”</blockquote>
+          <figcaption>
+            <strong><%= t.name %></strong>
+            <span class="muted small">· <%= t.origin %></span>
+            <span class="tag tag-muted"><%= t.procedure %></span>
+          </figcaption>
+        </figure>
+      <% }) %>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="cta-band">
+      <div>
+        <h2>Not sure where to start?</h2>
+        <p>Tell us your treatment and budget. We'll reply within one working day with options.</p>
+      </div>
+      <a class="btn btn-light" href="/request">Request a consultation</a>
+    </div>
+  </div>
+</section>
+
+<%- include('partials/footer') %>

@@ -1,0 +1,54 @@
+<%- include('partials/head', { title }) %>
+<%- include('partials/header') %>
+
+<section class="page-head">
+  <div class="container">
+    <p class="eyebrow">Directory</p>
+    <h1>Accredited hospitals</h1>
+    <p class="lead">Filter by destination, specialty or search by name. Every hospital shown holds an international accreditation.</p>
+  </div>
+</section>
+
+<section class="section-tight">
+  <div class="container">
+    <form class="toolbar" method="get" action="/hospitals" role="search">
+      <input type="search" name="q" value="<%= filters.q %>" placeholder="Search hospital, city or specialty" aria-label="Search hospitals">
+      <select name="country" aria-label="Country">
+        <option value="">All countries</option>
+        <% countries.forEach(c => { %>
+          <option value="<%= c.code %>" <%= filters.country === c.code ? 'selected' : '' %>><%= c.name %></option>
+        <% }) %>
+      </select>
+      <select name="specialty" aria-label="Specialty">
+        <option value="">All specialties</option>
+        <% specialties.forEach(s => { %>
+          <option value="<%= s.slug %>" <%= filters.specialty === s.slug ? 'selected' : '' %>><%= s.name %></option>
+        <% }) %>
+      </select>
+      <select name="sort" aria-label="Sort by">
+        <option value="rating" <%= filters.sort === 'rating' ? 'selected' : '' %>>Highest rated</option>
+        <option value="price" <%= filters.sort === 'price' ? 'selected' : '' %>>Lowest price</option>
+        <option value="name" <%= filters.sort === 'name' ? 'selected' : '' %>>Name A–Z</option>
+      </select>
+      <button class="btn btn-primary" type="submit">Apply</button>
+      <a class="btn btn-ghost" href="/hospitals">Reset</a>
+    </form>
+
+    <p class="muted small results-count"><%= hospitals.length %> <%= hospitals.length === 1 ? 'hospital' : 'hospitals' %></p>
+
+    <% if (hospitals.length === 0) { %>
+      <div class="empty">
+        <h2>No hospitals match these filters</h2>
+        <p class="muted">Try a different country or specialty, or <a href="/request">ask us to find one for you</a>.</p>
+      </div>
+    <% } else { %>
+      <div class="grid-3">
+        <% hospitals.forEach(h => { %>
+          <%- include('partials/hospital-card', { h }) %>
+        <% }) %>
+      </div>
+    <% } %>
+  </div>
+</section>
+
+<%- include('partials/footer') %>

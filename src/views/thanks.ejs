@@ -1,0 +1,19 @@
+<%- include('partials/head', { title }) %>
+<%- include('partials/header') %>
+
+<section class="section">
+  <div class="container narrow center">
+    <div class="check-badge" aria-hidden="true">✓</div>
+    <h1>Thank you. Your request is in.</h1>
+    <p class="lead">A coordinator will reply within one working day. Keep your reference for any follow-up.</p>
+    <% if (ref) { %>
+      <p class="ref">Reference <strong><%= ref %></strong></p>
+    <% } %>
+    <div class="actions">
+      <a class="btn btn-primary" href="/hospitals">Browse hospitals</a>
+      <a class="btn btn-ghost" href="/">Back to home</a>
+    </div>
+  </div>
+</section>
+
+<%- include('partials/footer') %>

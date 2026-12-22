@@ -1,0 +1,46 @@
+<%- include('partials/head', { title }) %>
+<%- include('partials/header') %>
+
+<section class="page-head">
+  <div class="container">
+    <nav class="crumbs small muted" aria-label="Breadcrumb"><a href="/doctors">Doctors</a> / <%= doctor.name %></nav>
+    <div class="profile-head">
+      <span class="avatar lg" aria-hidden="true"><%= doctor.name.replace('Dr. ', '').split(' ').map(w => w[0]).slice(0, 2).join('') %></span>
+      <div>
+        <h1><%= doctor.name %></h1>
+        <p class="lead"><%= doctor.title %></p>
+        <div class="tags">
+          <span class="tag"><%= doctor.specialtyName %></span>
+          <span class="tag tag-muted"><%= doctor.experienceYears %> years experience</span>
+          <span class="rating">★ <%= doctor.rating.toFixed(1) %> <span class="muted small">(<%= doctor.reviewCount %> reviews)</span></span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section-tight">
+  <div class="container detail-grid">
+    <div>
+      <div class="card">
+        <h2>About</h2>
+        <p class="muted"><%= doctor.bio %></p>
+        <dl class="facts">
+          <div><dt>Practises at</dt><dd><a href="/hospitals/<%= doctor.hospital.slug %>"><%= doctor.hospital.name %></a></dd></div>
+          <div><dt>Location</dt><dd><%= doctor.hospital.city %>, <%= doctor.hospital.country.name %></dd></div>
+          <div><dt>Languages</dt><dd><%= doctor.languages.join(', ') %></dd></div>
+        </dl>
+      </div>
+    </div>
+    <aside class="sticky">
+      <div class="card card-accent">
+        <p class="small muted">Teleconsultation</p>
+        <p class="price-big">$<%= doctor.consultFeeUSD %> <span class="muted small">per session</span></p>
+        <a class="btn btn-primary btn-block" href="/request?hospital=<%= doctor.hospital.slug %>&procedure=">Book a consultation</a>
+        <p class="small muted">Prices are indicative and shown in USD.</p>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<%- include('partials/footer') %>

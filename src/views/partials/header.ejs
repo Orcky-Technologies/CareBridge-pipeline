@@ -1,0 +1,37 @@
+<header class="site-header">
+  <div class="container nav-row">
+    <a class="brand" href="/" aria-label="CareBridge home">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="20" height="20"><path d="M12 4v16M4 12h16" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
+      </span>
+      <span>CareBridge</span>
+    </a>
+
+    <nav class="nav" aria-label="Primary">
+      <a href="/hospitals" class="<%= nav === 'hospitals' ? 'active' : '' %>">Hospitals</a>
+      <a href="/doctors" class="<%= nav === 'doctors' ? 'active' : '' %>">Doctors</a>
+      <a href="/procedures" class="<%= nav === 'procedures' ? 'active' : '' %>">Treatments</a>
+      <a href="/estimate" class="<%= nav === 'estimate' ? 'active' : '' %>">Cost estimate</a>
+      <a href="/how-it-works" class="<%= nav === 'how' ? 'active' : '' %>">How it works</a>
+    </nav>
+
+    <div class="nav-actions">
+      <a class="btn btn-primary btn-sm" href="/request">Request consultation</a>
+    </div>
+
+    <details class="mobile-menu">
+      <summary aria-label="Open menu">Menu</summary>
+      <nav aria-label="Mobile">
+        <a href="/hospitals">Hospitals</a>
+        <a href="/doctors">Doctors</a>
+        <a href="/procedures">Treatments</a>
+        <a href="/estimate">Cost estimate</a>
+        <a href="/how-it-works">How it works</a>
+        <a href="/faq">FAQ</a>
+        <a href="/contact">Contact</a>
+        <a class="btn btn-primary" href="/request">Request consultation</a>
+      </nav>
+    </details>
+  </div>
+</header>
+<main id="main">
